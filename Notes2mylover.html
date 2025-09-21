@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Notes to my miamor 💛🌹✨</title>
+  <meta name="description" content="Click each note to flip and reveal a sweet message among yellow flowers." />
+  <style>
+    :root{
+      --bg:#fffef6; --ink:#2b2b2b; --sun:#ffd84d; --gold:#f6c945; --amber:#ffef99;
+      --shadow: 0 8px 24px rgba(0,0,0,.08), 0 2px 6px rgba(0,0,0,.05);
+      --radius: 20px;
+    }
+    *{box-sizing:border-box}
+    body{ margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial; color:var(--ink); background:var(--bg); overflow-x:hidden }
+
+    #garden{ position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:0;
+      background: radial-gradient(900px 500px at -20% 0%, #ffe37426, transparent 60%), radial-gradient(1200px 600px at 100% -10%, #fff5bf20, transparent 60%); }
+    .flower{ position:absolute; opacity:.9; filter: drop-shadow(0 8px 16px rgba(0,0,0,.1)); animation: float 12s linear infinite; }
+    @keyframes float{ from{ transform: translateY(-8px) rotate(0deg);} to{ transform: translateY(8px) rotate(360deg);} }
+
+    .wrap{ position:relative; z-index:1; max-width:900px; margin:0 auto; padding:40px 18px; text-align:center; }
+
+    h1{ margin:0 0 24px; font-size:clamp(2rem,4vw,3rem); text-align:center; color: var(--sun); }
+
+    .notes{ display:grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap:18px; }
+
+    .note{ position:relative; perspective: 1000px; height: 180px; }
+    .flip{ position:relative; width:100%; height:100%; transform-style:preserve-3d; transition: transform .6s ease; border-radius: var(--radius); box-shadow: var(--shadow); }
+    .note.open .flip{ transform: rotateY(180deg); }
+    .face{ position:absolute; inset:0; border-radius: var(--radius); backface-visibility: hidden; overflow: hidden; border:1px solid #00000014; }
+
+    .front{ display:flex; align-items:center; justify-content:center; gap:10px; padding:16px; background: var(--amber); cursor:pointer; }
+    .front .tease{ font-weight: 700; }
+
+    .back{ display:flex; flex-direction:column; justify-content:center; padding:18px 20px; background: #fffefc; transform: rotateY(180deg); }
+    .back small{ display:block; margin-top:10px; opacity:.7 }
+
+    .front:focus-visible{ outline: 3px solid #846300; outline-offset: 3px }
+
+    footer{ text-align:center; opacity:.7; margin-top:30px }
+  </style>
+</head>
+<body>
+  <div id="garden" aria-hidden="true"></div>
+  <main class="wrap">
+    <h1>Notes to my miamor 💛🌹✨</h1>
+    <section>
+      <div id="notes" class="notes">
+        <div class="note">
+          <div class="flip">
+            <button class="front face" aria-expanded="false"><span class="tease">🌼 Tap to open</span></button>
+            <div class="back face" aria-hidden="true">You're my favorite kind of sunshine.<small>— 💐</small></div>
+          </div>
+        </div>
+
+        <div class="note">
+          <div class="flip">
+            <button class="front face" aria-expanded="false"><span class="tease">🌼 Tap to open</span></button>
+            <div class="back face" aria-hidden="true">Every day with you feels like golden hour.<small>— 💛</small></div>
+          </div>
+        </div>
+
+        <div class="note">
+          <div class="flip">
+            <button class="front face" aria-expanded="false"><span class="tease">🌼 Tap to open</span></button>
+            <div class="back face" aria-hidden="true">I picked all these yellow blooms just to match your smile.<small>— 😊</small></div>
+          </div>
+        </div>
+
+        <div class="note">
+          <div class="flip">
+            <button class="front face" aria-expanded="false"><span class="tease">🌼 Tap to open</span></button>
+            <div class="back face" aria-hidden="true">You light up even the cloudiest days.<small>— 🌤️</small></div>
+          </div>
+        </div>
+
+        <div class="note">
+          <div class="flip">
+            <button class="front face" aria-expanded="false"><span class="tease">🌼 Tap to open</span></button>
+            <div class="back face" aria-hidden="true">My world is brighter with you in it.<small>— ✨</small></div>
+          </div>
+        </div>
+
+        <div class="note">
+          <div class="flip">
+            <button class="front face" aria-expanded="false"><span class="tease">🌼 Tap to open</span></button>
+            <div class="back face" aria-hidden="true">You’re my happy thought<small>— ❤️</small></div>
+          </div>
+        </div>
+
+        <div class="note">
+          <div class="flip">
+            <button class="front face" aria-expanded="false"><span class="tease">🌼 Tap to open</span></button>
+            <div class="back face" aria-hidden="true">With you, every moment is golden.<small>— 🌟</small></div>
+          </div>
+        </div>
+
+        <div class="note">
+          <div class="flip">
+            <button class="front face" aria-expanded="false"><span class="tease">🌼 Tap to open</span></button>
+            <div class="back face" aria-hidden="true">Forever is a long time, but I wouldn’t mind spending it with you.<small>— 🎶</small></div>
+          </div>
+        </div>
+
+        <div class="note">
+          <div class="flip">
+            <button class="front face" aria-expanded="false"><span class="tease">🌼 Tap to open</span></button>
+            <div class="back face" aria-hidden="true">Forever grateful for you, always.<small>— 🙏</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>Made with love. © <span id="year"></span></footer>
+  </main>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const notes = document.querySelectorAll('.note');
+    notes.forEach(note => {
+      const frontBtn = note.querySelector('.front');
+      const back = note.querySelector('.back');
+      frontBtn.addEventListener('click', () => toggle(note, frontBtn, back));
+      frontBtn.addEventListener('keydown', (e)=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); toggle(note, frontBtn, back); } });
+    });
+
+    function toggle(note, frontBtn, back){
+      document.querySelectorAll('.note.open').forEach(n=>{ if(n!==note){ n.classList.remove('open'); const b=n.querySelector('.front'); const bk=n.querySelector('.back'); b.setAttribute('aria-expanded','false'); bk.setAttribute('aria-hidden','true'); }});
+      const isOpen = note.classList.toggle('open');
+      frontBtn.setAttribute('aria-expanded', String(isOpen));
+      back.setAttribute('aria-hidden', String(!isOpen));
+    }
+
+    const garden=document.getElementById('garden');
+    const FLOWERS=70;
+    function flowerSVG(){
+      return `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'>
+        <defs><linearGradient id='g' x1='0' x2='0' y1='0' y2='1'><stop offset='0%' stop-color='${getComputedStyle(document.documentElement).getPropertyValue('--sun').trim()}'/><stop offset='100%' stop-color='${getComputedStyle(document.documentElement).getPropertyValue('--gold').trim()}'/></linearGradient></defs>
+        <circle cx='32' cy='32' r='10' fill='#7a5c00'/>
+        <g fill='url(#g)'>
+          <circle cx='32' cy='10' r='10'/>
+          <circle cx='52' cy='20' r='10'/>
+          <circle cx='54' cy='42' r='10'/>
+          <circle cx='32' cy='54' r='10'/>
+          <circle cx='10' cy='42' r='10'/>
+          <circle cx='12' cy='20' r='10'/>
+        </g>
+      </svg>`
+    }
+    for(let i=0;i<FLOWERS;i++){
+      const el=document.createElement('div');
+      el.className='flower';
+      el.style.left=Math.random()*100+'vw';
+      el.style.top=Math.random()*100+'vh';
+      el.style.width=40+Math.random()*50+'px';
+      el.style.height=el.style.width;
+      el.style.animationDuration=(8+Math.random()*10)+'s';
+      el.style.animationDelay=(-Math.random()*10)+'s';
+      el.innerHTML=flowerSVG();
+      garden.appendChild(el);
+    }
+  </script>
+</body>
+</html>
